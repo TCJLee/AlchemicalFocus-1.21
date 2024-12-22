@@ -1,5 +1,6 @@
 package com.tcjlee.alchemicalfocus;
 
+import com.tcjlee.alchemicalfocus.item.ModCreativeModeTabs;
 import com.tcjlee.alchemicalfocus.item.ModItems;
 import org.slf4j.Logger;
 
@@ -55,6 +56,8 @@ public class AlchemicalFocusMod
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
 
+        ModCreativeModeTabs.register(modEventBus);
+
         ModItems.register(modEventBus);
 
         // Register the item to a creative tab
@@ -71,10 +74,10 @@ public class AlchemicalFocusMod
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(ModItems.ALCHEMICAL_FOCUS_ITEM);
-            event.accept(ModItems.ALCHEMICAL_SEPARATOR);
-        }
+//        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+//            event.accept(ModItems.ALCHEMICAL_FOCUS_ITEM);
+//            event.accept(ModItems.ALCHEMICAL_SEPARATOR);
+//        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

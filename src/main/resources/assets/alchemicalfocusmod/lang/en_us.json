@@ -1,4 +1,6 @@
 {
   "item.alchemicalfocusmod.alchemical_focus" : "Alchemical Focus",
-  "item.alchemicalfocusmod.alchemical_separator" : "Alchemical Separator"
+  "item.alchemicalfocusmod.alchemical_separator" : "Alchemical Separator",
+
+  "creativetab.alchemicalfocusmod.alchemical_focus_tab" : "Alchemical Focus"
 }
