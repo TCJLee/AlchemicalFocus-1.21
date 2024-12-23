@@ -8,6 +8,10 @@
   "item.alchemicalfocusmod.essence_fragment" : "Essence Fragment",
   "item.alchemicalfocusmod.alchemical_essence" : "Alchemical Essence",
 
+  "item.alchemicalfocusmod.infused_ender_pearl" : "Infused Ender Pearl",
+  "item.alchemicalfocusmod.unstable_fragment" : "Unstable Fragment",
+  "item.alchemicalfocusmod.unstable_essence" : "Unstable Essence",
+
 
   "creativetab.alchemicalfocusmod.alchemical_focus_tab" : "Alchemical Focus"
 }

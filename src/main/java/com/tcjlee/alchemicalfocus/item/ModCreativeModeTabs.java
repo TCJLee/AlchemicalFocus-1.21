@@ -26,6 +26,10 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModItems.ESSENCE_FRAGMENT);
                         output.accept(ModItems.ALCHEMICAL_ESSENCE);
+
+                        output.accept(ModItems.INFUSED_ENDER_PEARL);
+                        output.accept(ModItems.UNSTABLE_FRAGMENT);
+                        output.accept(ModItems.UNSTABLE_ESSENCE);
                     }).build());
 
     public static void register(IEventBus eventBus) {

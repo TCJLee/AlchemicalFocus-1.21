@@ -223,5 +223,46 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .requires(Items.CHORUS_FRUIT)
                 .unlockedBy("has_alchemical_essence", has(ModItems.ALCHEMICAL_ESSENCE))
                 .save(recipeOutput, "alchemicalfocusmod:essence_to_chorus_flower");
+
+
+        // Infused Ender Pearl recipe
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.INFUSED_ENDER_PEARL, 1)
+                .pattern(" E ")
+                .pattern("EAE")
+                .pattern(" E ")
+                .define('E', Items.ENDER_PEARL)
+                .define('A', ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:pearls_to_infused_pearls");
+
+        // Unstable Fragment recipes
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.UNSTABLE_FRAGMENT, 1)
+                .pattern("EEE")
+                .pattern("EAE")
+                .pattern("EEE")
+                .define('E', ModItems.INFUSED_ENDER_PEARL)
+                .define('A', ModItems.ALCHEMICAL_VORTEX)
+                .unlockedBy("has_alchemical_vortex", has(ModItems.ALCHEMICAL_VORTEX))
+                .save(recipeOutput, "alchemicalfocusmod:infused_pearl_to_fragment");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.INFUSED_ENDER_PEARL, 8)
+                .requires(ModItems.ALCHEMICAL_SEPARATOR)
+                .requires(ModItems.UNSTABLE_FRAGMENT)
+                .unlockedBy("has_alchemical_vortex", has(ModItems.ALCHEMICAL_VORTEX))
+                .save(recipeOutput, "alchemicalfocusmod:fragment_to_infused_pearl");
+
+        // Unstable Essence recipes
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.UNSTABLE_ESSENCE, 1)
+                .pattern("FFF")
+                .pattern("FAF")
+                .pattern("FFF")
+                .define('F', ModItems.UNSTABLE_FRAGMENT)
+                .define('A', ModItems.ALCHEMICAL_VORTEX)
+                .unlockedBy("has_alchemical_vortex", has(ModItems.ALCHEMICAL_VORTEX))
+                .save(recipeOutput, "alchemicalfocusmod:unstable_fragment_to_essence");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.UNSTABLE_FRAGMENT, 8)
+                .requires(ModItems.ALCHEMICAL_SEPARATOR)
+                .requires(ModItems.UNSTABLE_ESSENCE)
+                .unlockedBy("has_alchemical_vortex", has(ModItems.ALCHEMICAL_VORTEX))
+                .save(recipeOutput, "alchemicalfocusmod:unstable_essence_to_fragment");
     }
 }

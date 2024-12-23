@@ -22,5 +22,9 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         basicItem(ModItems.ESSENCE_FRAGMENT.get());
         basicItem(ModItems.ALCHEMICAL_ESSENCE.get());
+
+        basicItem(ModItems.INFUSED_ENDER_PEARL.get());
+        basicItem(ModItems.UNSTABLE_FRAGMENT.get());
+        basicItem(ModItems.UNSTABLE_ESSENCE.get());
     }
 }

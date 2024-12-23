@@ -33,6 +33,14 @@ public class ModItems {
     public static final DeferredItem<Item> ALCHEMICAL_ESSENCE = ITEMS.register("alchemical_essence",
             () -> new Item(new Item.Properties()));
 
+
+    public static final DeferredItem<Item> INFUSED_ENDER_PEARL = ITEMS.register("infused_ender_pearl",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> UNSTABLE_FRAGMENT = ITEMS.register("unstable_fragment",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> UNSTABLE_ESSENCE = ITEMS.register("unstable_essence",
+            () -> new Item(new Item.Properties()));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }
