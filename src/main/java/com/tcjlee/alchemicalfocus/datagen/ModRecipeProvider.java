@@ -1,0 +1,123 @@
+package com.tcjlee.alchemicalfocus.datagen;
+
+import com.tcjlee.alchemicalfocus.item.ModItems;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.*;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.conditions.IConditionBuilder;
+
+import java.util.concurrent.CompletableFuture;
+
+public class ModRecipeProvider extends RecipeProvider implements IConditionBuilder {
+    public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
+    }
+
+    @Override
+    protected void buildRecipes(RecipeOutput recipeOutput) {
+
+        // Alchemical Focus Crafting Recipe
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ALCHEMICAL_FOCUS_ITEM.get())
+                .pattern("RGR")
+                .pattern("GQG")
+                .pattern("RGR")
+                .define('R', Items.REDSTONE)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('Q', Items.QUARTZ_BLOCK)
+                .unlockedBy("has_glowstone_dust", has(Items.GLOWSTONE_DUST))
+                .save(recipeOutput);
+
+        // Upgrading copper, iron, gold, diamond, emerald
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.IRON_INGOT, 1)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.COPPER_INGOT, 4)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:copper_to_iron");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GOLD_INGOT, 1)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.IRON_INGOT, 4)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:iron_to_gold");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.DIAMOND, 1)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.GOLD_INGOT, 4)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:gold_to_diamond");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.EMERALD, 1)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.DIAMOND, 4)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:diamond_to_emerald");
+
+        // Upgrading diamond to ancient debris
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.ANCIENT_DEBRIS, 1)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.GLOWSTONE)
+                .requires(Items.DIAMOND, 3)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:diamond_to_ancient_debris");
+
+        // Charcoal to Coal
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.COAL, 1)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.CHARCOAL, 4)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:charcoal_to_coal");
+
+
+        // Logs to Charcoal
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.CHARCOAL, 8)
+                .pattern("LLL")
+                .pattern("LAL")
+                .pattern("LLL")
+                .define('L', ItemTags.LOGS)
+                .define('A', ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:logs_to_charcoal");
+
+        // Iron to pearls
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ENDER_PEARL, 2)
+                .pattern("IFI")
+                .pattern("FAF")
+                .pattern("IFI")
+                .define('I', Items.IRON_INGOT)
+                .define('F', Items.ROTTEN_FLESH)
+                .define('A', ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:iron_to_ender_pearl");
+
+        // Gold to blaze rod
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BLAZE_ROD, 2)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.BLAZE_ROD)
+                .requires(Items.GOLD_INGOT)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:gold_to_blaze");
+
+        // Quartz to Amethyst
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.AMETHYST_SHARD, 1)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.QUARTZ, 4)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:quartz_to_amethyst");
+
+        // Rotten Flesh - Leather
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.LEATHER, 1)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.ROTTEN_FLESH)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:rotten_flesh_to_leather");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.ROTTEN_FLESH, 1)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(Items.LEATHER)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:leather_to_rotten_flesh");
+
+    }
+}
