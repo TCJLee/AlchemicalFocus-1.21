@@ -39,7 +39,17 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('I', Items.IRON_INGOT)
                 .define('L', Items.LAPIS_LAZULI)
                 .define('D', Items.DIAMOND)
-                .unlockedBy("has_diamond", has(Items.DIAMOND))
+                .unlockedBy("has_diamond", has(Items.DIAMOND));
+
+        // Alchemical Vortex Crafting Recipe
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ALCHEMICAL_VORTEX.get())
+                .pattern("ICI")
+                .pattern("CAC")
+                .pattern("ICI")
+                .define('I', ModItems.INFUSED_COAL)
+                .define('C', Items.CHORUS_FRUIT)
+                .define('A', ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .unlockedBy("has_chorus_fruit", has(Items.CHORUS_FRUIT))
                 .save(recipeOutput);
 
         // Upgrading copper, iron, gold, diamond, emerald
@@ -157,5 +167,14 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
                 .save(recipeOutput, "alchemicalfocusmod:leather_to_rotten_flesh");
 
+        // Infused Coal recipe
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.INFUSED_COAL, 1)
+                .pattern("CCC")
+                .pattern("CAC")
+                .pattern("CCC")
+                .define('C', Items.COAL)
+                .define('A', ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
+                .save(recipeOutput, "alchemicalfocusmod:coal_to_infused_coal");
     }
 }

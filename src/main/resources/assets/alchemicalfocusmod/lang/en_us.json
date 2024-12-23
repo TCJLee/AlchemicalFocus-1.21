@@ -1,6 +1,10 @@
 {
   "item.alchemicalfocusmod.alchemical_focus" : "Alchemical Focus",
   "item.alchemicalfocusmod.alchemical_separator" : "Alchemical Separator",
+  "item.alchemicalfocusmod.alchemical_vortex" : "Alchemical Vortex",
+
+  "item.alchemicalfocusmod.infused_coal" : "Infused Coal",
+
 
   "creativetab.alchemicalfocusmod.alchemical_focus_tab" : "Alchemical Focus"
 }

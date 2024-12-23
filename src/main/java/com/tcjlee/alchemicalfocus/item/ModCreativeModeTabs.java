@@ -19,7 +19,10 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.alchemicalfocusmod.alchemical_focus_tab"))
                     .displayItems((itemsDisplayParameters, output) -> {
                       output.accept(ModItems.ALCHEMICAL_FOCUS_ITEM);
-                      output.accept(ModItems.ALCHEMICAL_SEPARATOR);
+                        output.accept(ModItems.ALCHEMICAL_SEPARATOR);
+                        output.accept(ModItems.ALCHEMICAL_VORTEX);
+
+                        output.accept(ModItems.INFUSED_COAL);
                     }).build());
 
     public static void register(IEventBus eventBus) {

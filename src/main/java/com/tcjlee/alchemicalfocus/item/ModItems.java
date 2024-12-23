@@ -1,6 +1,7 @@
 package com.tcjlee.alchemicalfocus.item;
 
 import com.tcjlee.alchemicalfocus.AlchemicalFocusMod;
+import com.tcjlee.alchemicalfocus.item.custom.FuelItem;
 import com.tcjlee.alchemicalfocus.item.custom.UnconsumableItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -14,10 +15,17 @@ public class ModItems {
             () -> new UnconsumableItem(new Item.Properties()
                     .stacksTo(1)));
 
-
     public static final DeferredItem<Item> ALCHEMICAL_SEPARATOR = ITEMS.register("alchemical_separator",
             () -> new UnconsumableItem(new Item.Properties()
                     .stacksTo(1)));
+
+    public static final DeferredItem<Item> ALCHEMICAL_VORTEX = ITEMS.register("alchemical_vortex",
+            () -> new UnconsumableItem(new Item.Properties()
+                    .stacksTo(1)));
+
+
+    public static final DeferredItem<Item> INFUSED_COAL = ITEMS.register("infused_coal",
+            () -> new FuelItem(new Item.Properties(), 20*10*64));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

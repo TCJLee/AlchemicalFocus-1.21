@@ -16,5 +16,8 @@ public class ModItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         basicItem(ModItems.ALCHEMICAL_FOCUS_ITEM.get());
         basicItem(ModItems.ALCHEMICAL_SEPARATOR.get());
+        basicItem(ModItems.ALCHEMICAL_VORTEX.get());
+
+        basicItem(ModItems.INFUSED_COAL.get());
     }
 }
