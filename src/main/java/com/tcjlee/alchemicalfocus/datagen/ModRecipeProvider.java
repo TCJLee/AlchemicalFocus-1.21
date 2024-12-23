@@ -176,5 +176,51 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('A', ModItems.ALCHEMICAL_FOCUS_ITEM)
                 .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
                 .save(recipeOutput, "alchemicalfocusmod:coal_to_infused_coal");
+
+        // Essence Fragment recipes
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ESSENCE_FRAGMENT, 1)
+                .pattern("CCC")
+                .pattern("CAC")
+                .pattern("CCC")
+                .define('C', ModItems.INFUSED_COAL)
+                .define('A', ModItems.ALCHEMICAL_VORTEX)
+                .unlockedBy("has_alchemical_vortex", has(ModItems.ALCHEMICAL_VORTEX))
+                .save(recipeOutput, "alchemicalfocusmod:infused_coal_to_fragment");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.INFUSED_COAL, 8)
+                .requires(ModItems.ALCHEMICAL_SEPARATOR)
+                .requires(ModItems.ESSENCE_FRAGMENT)
+                .unlockedBy("has_alchemical_vortex", has(ModItems.ALCHEMICAL_VORTEX))
+                .save(recipeOutput, "alchemicalfocusmod:fragment_to_infused_coal");
+
+        // Alchemical Essence recipes
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ALCHEMICAL_ESSENCE, 1)
+                .pattern("FFF")
+                .pattern("FAF")
+                .pattern("FFF")
+                .define('F', ModItems.ESSENCE_FRAGMENT)
+                .define('A', ModItems.ALCHEMICAL_VORTEX)
+                .unlockedBy("has_alchemical_vortex", has(ModItems.ALCHEMICAL_VORTEX))
+                .save(recipeOutput, "alchemicalfocusmod:fragment_to_essence");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ESSENCE_FRAGMENT, 8)
+                .requires(ModItems.ALCHEMICAL_SEPARATOR)
+                .requires(ModItems.ALCHEMICAL_ESSENCE)
+                .unlockedBy("has_alchemical_vortex", has(ModItems.ALCHEMICAL_VORTEX))
+                .save(recipeOutput, "alchemicalfocusmod:essence_to_fragment");
+
+
+        // Alchemical Essence uses
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.DIAMOND, 8)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(ModItems.ALCHEMICAL_ESSENCE)
+                .requires(Items.DIAMOND, 4)
+                .unlockedBy("has_alchemical_essence", has(ModItems.ALCHEMICAL_ESSENCE))
+                .save(recipeOutput, "alchemicalfocusmod:essence_to_diamonds");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.CHORUS_FLOWER, 32)
+                .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
+                .requires(ModItems.ALCHEMICAL_ESSENCE)
+                .requires(Items.CHORUS_FRUIT)
+                .unlockedBy("has_alchemical_essence", has(ModItems.ALCHEMICAL_ESSENCE))
+                .save(recipeOutput, "alchemicalfocusmod:essence_to_chorus_flower");
     }
 }

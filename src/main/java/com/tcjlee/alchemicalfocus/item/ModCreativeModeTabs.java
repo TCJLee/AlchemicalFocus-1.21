@@ -23,6 +23,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ALCHEMICAL_VORTEX);
 
                         output.accept(ModItems.INFUSED_COAL);
+
+                        output.accept(ModItems.ESSENCE_FRAGMENT);
+                        output.accept(ModItems.ALCHEMICAL_ESSENCE);
                     }).build());
 
     public static void register(IEventBus eventBus) {

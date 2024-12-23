@@ -19,5 +19,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ALCHEMICAL_VORTEX.get());
 
         basicItem(ModItems.INFUSED_COAL.get());
+
+        basicItem(ModItems.ESSENCE_FRAGMENT.get());
+        basicItem(ModItems.ALCHEMICAL_ESSENCE.get());
     }
 }

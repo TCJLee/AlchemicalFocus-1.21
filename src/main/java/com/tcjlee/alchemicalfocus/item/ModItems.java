@@ -27,6 +27,12 @@ public class ModItems {
     public static final DeferredItem<Item> INFUSED_COAL = ITEMS.register("infused_coal",
             () -> new FuelItem(new Item.Properties(), 20*10*64));
 
+
+    public static final DeferredItem<Item> ESSENCE_FRAGMENT = ITEMS.register("essence_fragment",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> ALCHEMICAL_ESSENCE = ITEMS.register("alchemical_essence",
+            () -> new Item(new Item.Properties()));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

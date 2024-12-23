@@ -5,6 +5,9 @@
 
   "item.alchemicalfocusmod.infused_coal" : "Infused Coal",
 
+  "item.alchemicalfocusmod.essence_fragment" : "Essence Fragment",
+  "item.alchemicalfocusmod.alchemical_essence" : "Alchemical Essence",
+
 
   "creativetab.alchemicalfocusmod.alchemical_focus_tab" : "Alchemical Focus"
 }
