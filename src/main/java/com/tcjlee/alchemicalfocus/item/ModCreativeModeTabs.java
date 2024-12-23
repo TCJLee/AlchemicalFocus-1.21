@@ -30,6 +30,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.INFUSED_ENDER_PEARL);
                         output.accept(ModItems.UNSTABLE_FRAGMENT);
                         output.accept(ModItems.UNSTABLE_ESSENCE);
+
+
+                        output.accept(ModItems.TELEPORTER_WAND);
                     }).build());
 
     public static void register(IEventBus eventBus) {

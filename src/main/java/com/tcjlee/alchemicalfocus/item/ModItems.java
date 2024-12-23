@@ -2,6 +2,7 @@ package com.tcjlee.alchemicalfocus.item;
 
 import com.tcjlee.alchemicalfocus.AlchemicalFocusMod;
 import com.tcjlee.alchemicalfocus.item.custom.FuelItem;
+import com.tcjlee.alchemicalfocus.item.custom.TeleporterWandItem;
 import com.tcjlee.alchemicalfocus.item.custom.UnconsumableItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -31,7 +32,8 @@ public class ModItems {
     public static final DeferredItem<Item> ESSENCE_FRAGMENT = ITEMS.register("essence_fragment",
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ALCHEMICAL_ESSENCE = ITEMS.register("alchemical_essence",
-            () -> new Item(new Item.Properties()));
+            () -> new Item(new Item.Properties()
+                    .stacksTo(1)));
 
 
     public static final DeferredItem<Item> INFUSED_ENDER_PEARL = ITEMS.register("infused_ender_pearl",
@@ -40,6 +42,10 @@ public class ModItems {
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> UNSTABLE_ESSENCE = ITEMS.register("unstable_essence",
             () -> new Item(new Item.Properties()));
+
+
+    public static final DeferredItem<Item> TELEPORTER_WAND = ITEMS.register("teleporter_wand",
+            () -> new TeleporterWandItem(new Item.Properties()));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

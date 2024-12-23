@@ -26,5 +26,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.INFUSED_ENDER_PEARL.get());
         basicItem(ModItems.UNSTABLE_FRAGMENT.get());
         basicItem(ModItems.UNSTABLE_ESSENCE.get());
+
+        basicItem(ModItems.TELEPORTER_WAND.get());
     }
 }
