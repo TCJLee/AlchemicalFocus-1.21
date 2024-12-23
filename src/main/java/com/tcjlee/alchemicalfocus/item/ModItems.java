@@ -45,7 +45,8 @@ public class ModItems {
 
 
     public static final DeferredItem<Item> TELEPORTER_WAND = ITEMS.register("teleporter_wand",
-            () -> new TeleporterWandItem(new Item.Properties()));
+            () -> new TeleporterWandItem(new Item.Properties()
+                    .stacksTo(1)));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

@@ -264,5 +264,17 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .requires(ModItems.UNSTABLE_ESSENCE)
                 .unlockedBy("has_alchemical_vortex", has(ModItems.ALCHEMICAL_VORTEX))
                 .save(recipeOutput, "alchemicalfocusmod:unstable_essence_to_fragment");
+
+
+
+        // Teleporter Wand
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TELEPORTER_WAND, 1)
+                .pattern("  P")
+                .pattern(" S ")
+                .pattern("S  ")
+                .define('P', ModItems.INFUSED_ENDER_PEARL)
+                .define('S', Items.STICK)
+                .unlockedBy("has_infused_ender_pearl", has(ModItems.INFUSED_ENDER_PEARL))
+                .save(recipeOutput);
     }
 }
