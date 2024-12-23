@@ -39,7 +39,8 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('I', Items.IRON_INGOT)
                 .define('L', Items.LAPIS_LAZULI)
                 .define('D', Items.DIAMOND)
-                .unlockedBy("has_diamond", has(Items.DIAMOND));
+                .unlockedBy("has_diamond", has(Items.DIAMOND))
+                .save(recipeOutput);
 
         // Alchemical Vortex Crafting Recipe
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ALCHEMICAL_VORTEX.get())
