@@ -29,6 +29,17 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_glowstone_dust", has(Items.GLOWSTONE_DUST))
                 .save(recipeOutput);
 
+        // Alchemical Separator Crafting Recipe
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ALCHEMICAL_SEPARATOR.get())
+                .pattern("ILI")
+                .pattern("LDL")
+                .pattern("ILI")
+                .define('I', Items.IRON_INGOT)
+                .define('L', Items.LAPIS_LAZULI)
+                .define('D', Items.DIAMOND)
+                .unlockedBy("has_diamond", has(Items.DIAMOND))
+                .save(recipeOutput);
+
         // Upgrading copper, iron, gold, diamond, emerald
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.IRON_INGOT, 1)
                 .requires(ModItems.ALCHEMICAL_FOCUS_ITEM)
