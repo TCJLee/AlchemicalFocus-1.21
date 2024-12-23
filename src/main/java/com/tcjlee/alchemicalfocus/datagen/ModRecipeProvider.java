@@ -5,7 +5,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 
 import java.util.concurrent.CompletableFuture;
@@ -64,6 +66,31 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .requires(Items.DIAMOND, 4)
                 .unlockedBy("has_alchemical_focus_item", has(ModItems.ALCHEMICAL_FOCUS_ITEM))
                 .save(recipeOutput, "alchemicalfocusmod:diamond_to_emerald");
+
+        // Downgrading copper, iron, gold, diamond, emerald
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.COPPER_INGOT, 4)
+                .requires(ModItems.ALCHEMICAL_SEPARATOR)
+                .requires(Items.IRON_INGOT, 1)
+                .unlockedBy("has_alchemical_seperator", has(ModItems.ALCHEMICAL_SEPARATOR))
+                .save(recipeOutput, "alchemicalfocusmod:iron_to_copper");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.IRON_INGOT, 4)
+                .requires(ModItems.ALCHEMICAL_SEPARATOR)
+                .requires(Items.GOLD_INGOT, 1)
+                .unlockedBy("has_alchemical_seperator", has(ModItems.ALCHEMICAL_SEPARATOR))
+                .save(recipeOutput, "alchemicalfocusmod:gold_to_iron");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GOLD_INGOT, 4)
+                .requires(ModItems.ALCHEMICAL_SEPARATOR)
+                .requires(Items.DIAMOND, 1)
+                .unlockedBy("has_alchemical_seperator", has(ModItems.ALCHEMICAL_SEPARATOR))
+                .save(recipeOutput, "alchemicalfocusmod:diamond_to_gold");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.DIAMOND, 4)
+                .requires(ModItems.ALCHEMICAL_SEPARATOR)
+                .requires(Items.EMERALD, 1)
+                .unlockedBy("has_alchemical_seperator", has(ModItems.ALCHEMICAL_SEPARATOR))
+                .save(recipeOutput, "alchemicalfocusmod:emerald_to_diamond");
 
         // Upgrading diamond to ancient debris
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.ANCIENT_DEBRIS, 1)

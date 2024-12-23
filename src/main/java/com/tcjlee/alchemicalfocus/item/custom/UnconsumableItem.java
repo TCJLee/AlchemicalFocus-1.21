@@ -5,8 +5,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-public class UnconsumavleItem extends Item {
-    public UnconsumavleItem(Properties properties) {
+public class UnconsumableItem extends Item {
+    public UnconsumableItem(Properties properties) {
         super(properties);
     }
 
