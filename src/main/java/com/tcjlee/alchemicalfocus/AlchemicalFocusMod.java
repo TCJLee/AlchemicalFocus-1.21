@@ -1,7 +1,10 @@
 package com.tcjlee.alchemicalfocus;
 
+import com.tcjlee.alchemicalfocus.entity.ModEntities;
+import com.tcjlee.alchemicalfocus.entity.client.DragonRenderer;
 import com.tcjlee.alchemicalfocus.item.ModCreativeModeTabs;
 import com.tcjlee.alchemicalfocus.item.ModItems;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -60,6 +63,8 @@ public class AlchemicalFocusMod
 
         ModItems.register(modEventBus);
 
+        ModEntities.register(modEventBus);
+
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
@@ -94,7 +99,7 @@ public class AlchemicalFocusMod
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event)
         {
-
+            EntityRenderers.register(ModEntities.DRAGON.get(), DragonRenderer::new);
         }
     }
 }

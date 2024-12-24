@@ -33,6 +33,10 @@ public class ModCreativeModeTabs {
 
 
                         output.accept(ModItems.TELEPORTER_WAND);
+
+
+
+                        output.accept(ModItems.DRAGON_SPAWN_EGG);
                     }).build());
 
     public static void register(IEventBus eventBus) {

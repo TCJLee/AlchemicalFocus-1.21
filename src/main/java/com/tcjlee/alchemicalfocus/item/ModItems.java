@@ -1,11 +1,13 @@
 package com.tcjlee.alchemicalfocus.item;
 
 import com.tcjlee.alchemicalfocus.AlchemicalFocusMod;
+import com.tcjlee.alchemicalfocus.entity.ModEntities;
 import com.tcjlee.alchemicalfocus.item.custom.FuelItem;
 import com.tcjlee.alchemicalfocus.item.custom.TeleporterWandItem;
 import com.tcjlee.alchemicalfocus.item.custom.UnconsumableItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -47,6 +49,10 @@ public class ModItems {
     public static final DeferredItem<Item> TELEPORTER_WAND = ITEMS.register("teleporter_wand",
             () -> new TeleporterWandItem(new Item.Properties()
                     .stacksTo(1)));
+
+    public static final DeferredItem<Item> DRAGON_SPAWN_EGG = ITEMS.register("dragon_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.DRAGON, 0xff1010, 0xff0707,
+                    new Item.Properties()));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

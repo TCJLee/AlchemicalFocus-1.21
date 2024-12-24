@@ -16,5 +16,11 @@
   "item.alchemicalfocusmod.teleporter_wand" : "Teleporter Wand",
 
 
-  "creativetab.alchemicalfocusmod.alchemical_focus_tab" : "Alchemical Focus"
+
+  "item.alchemicalfocusmod.dragon_spawn_egg" : "Dragon Spawn Egg",
+
+
+  "creativetab.alchemicalfocusmod.alchemical_focus_tab" : "Alchemical Focus",
+
+  "entity.mccourse.dragon" : "Dragon"
 }
