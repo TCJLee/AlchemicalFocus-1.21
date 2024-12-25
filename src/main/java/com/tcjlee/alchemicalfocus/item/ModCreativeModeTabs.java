@@ -34,6 +34,8 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModItems.TELEPORTER_WAND);
 
+                        output.accept(ModItems.DRAGON_SCALE);
+                        output.accept(ModItems.INFUSED_DRAGON_SCALE);
 
 
                         output.accept(ModItems.DRAGON_SPAWN_EGG);

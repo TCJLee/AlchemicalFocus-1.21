@@ -54,6 +54,12 @@ public class ModItems {
             () -> new DeferredSpawnEggItem(ModEntities.DRAGON, 0xff1010, 0xff0707,
                     new Item.Properties()));
 
+
+    public static final DeferredItem<Item> DRAGON_SCALE = ITEMS.register("dragon_scale",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> INFUSED_DRAGON_SCALE = ITEMS.register("infused_dragon_scale",
+            () -> new Item(new Item.Properties()));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

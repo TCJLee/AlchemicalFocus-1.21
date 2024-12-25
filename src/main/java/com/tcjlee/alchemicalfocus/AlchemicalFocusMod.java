@@ -79,10 +79,7 @@ public class AlchemicalFocusMod
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-//        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-//            event.accept(ModItems.ALCHEMICAL_FOCUS_ITEM);
-//            event.accept(ModItems.ALCHEMICAL_SEPARATOR);
-//        }
+
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

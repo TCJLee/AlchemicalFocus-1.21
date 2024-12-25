@@ -29,7 +29,8 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         basicItem(ModItems.TELEPORTER_WAND.get());
 
-
+        basicItem(ModItems.DRAGON_SCALE.get());
+        basicItem(ModItems.INFUSED_DRAGON_SCALE.get());
 
         withExistingParent(ModItems.DRAGON_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
     }
